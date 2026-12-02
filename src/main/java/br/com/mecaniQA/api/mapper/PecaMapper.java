@@ -1,20 +1,34 @@
 package br.com.mecaniQA.api.mapper;
 
+import br.com.mecaniQA.api.dto.PecaRequestDTO;
+import br.com.mecaniQA.api.dto.PecaResponseDTO;
 import br.com.mecaniQA.api.model.Peca;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import org.springframework.stereotype.Component;
 
+@Component
 public class PecaMapper {
-    public static Peca mapRow(ResultSet rs) throws SQLException {
-        Peca peca = new Peca();
-        // Ajuste os getters/setters conforme os atributos reais da sua classe Peca
-        peca.setId(rs.getLong("id"));
-        peca.setNome(rs.getString("nome"));
-        peca.setCodigoBarras(rs.getString("codigo_barras"));
-        peca.setFornecedor(rs.getString("fornecedor"));
-        peca.setQuantidadeEstoque(rs.getInt("quantidade_estoque"));
-        peca.setPrecoCusto(rs.getDouble("preco_custo"));
-        peca.setPrecoVenda(rs.getDouble("preco_venda"));
-        return peca;
+
+    public Peca toEntity(PecaRequestDTO dto) {
+        Peca p = new Peca();
+        copiar(dto, p);
+        return p;
+    }
+
+    public void copiar(PecaRequestDTO dto, Peca p) {
+        p.setCodigoBarras(dto.codigoBarras());
+        p.setFornecedor(dto.fornecedor());
+        p.setQuantidadeEstoque(dto.quantidadeEstoque());
+        p.setPrecoCusto(dto.precoCusto());
+        p.setPrecoVenda(dto.precoVenda());
+        p.setTamanho(dto.tamanho());
+        p.setCor(dto.cor());
+        p.setCategoria(dto.categoria());
+    }
+
+    public PecaResponseDTO toDTO(Peca p) {
+        return new PecaResponseDTO(p.getId(), p.getCodigoBarras(), p.getFornecedor(),
+                p.getQuantidadeEstoque(), p.getPrecoCusto(), p.getPrecoVenda(),
+                p.getDataCadastro(), p.getDataAtualizacao(),
+                p.getTamanho(), p.getCor(), p.getCategoria());
     }
 }

@@ -4,14 +4,15 @@ import br.com.mecaniQA.api.dto.OrdemServicoRequestDTO;
 import br.com.mecaniQA.api.dto.OrdemServicoResponseDTO;
 import br.com.mecaniQA.api.model.OrdemServico;
 import br.com.mecaniQA.api.model.StatusOrdemServico;
+import org.springframework.stereotype.Component;
 
+@Component
 public class OrdemServicoMapper {
 
-    public static OrdemServico toEntity(OrdemServicoRequestDTO dto) {
+    public OrdemServico toEntity(OrdemServicoRequestDTO dto) {
         if (dto == null) {
             return null;
         }
-
         return OrdemServico.builder()
                 .descricao(dto.getDescricao())
                 .cliente(dto.getCliente())
@@ -20,17 +21,15 @@ public class OrdemServicoMapper {
                 .build();
     }
 
-    public static OrdemServicoResponseDTO toDTO(OrdemServico salva) {
-        if (salva == null) {
+    public OrdemServicoResponseDTO toDTO(OrdemServico os) {
+        if (os == null) {
             return null;
         }
-
         return new OrdemServicoResponseDTO(
-                salva.getCodigo(),
-                salva.getDescricao(),
-                salva.getCliente(),
-                salva.getVeiculo(),
-                salva.getStatus()
-        );
+                os.getCodigo(),
+                os.getDescricao(),
+                os.getCliente(),
+                os.getVeiculo(),
+                os.getStatus());
     }
 }
